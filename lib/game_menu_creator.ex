@@ -54,14 +54,16 @@ defmodule CleaningTycoon.GameMenuCreator do
   end
 
   #visible for testing
-  def chain_choice_options([last_level_choice]) do
-    last_level_choice
-  end
-
   def chain_choice_options(first_level_choice, lower_level_choices) do
     Map.put(first_level_choice, :subchoices, chain_choice_options(lower_level_choices))
   end
 
+  #visible for testing
+  def chain_choice_options([last_level_choice]) do
+    last_level_choice
+  end
+
+  #visible for testing
   def chain_choice_options([first_level_choices | lower_level_choices]) do
     first_level_choices |> 
     Enum.map(fn(choice) -> Map.put(choice, :subchoices, chain_choice_options(lower_level_choices)) end)

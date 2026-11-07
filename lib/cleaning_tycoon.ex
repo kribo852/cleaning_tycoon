@@ -6,7 +6,7 @@ defmodule CleaningTycoon.Application do
   def start(_type, _args) do
 
     initial_game_state = %{
-        money: 5,
+        money: 100,
         reputation: 2,
         staff: [%Employee{}],
         day_counter: 1,
