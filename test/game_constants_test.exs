@@ -8,12 +8,12 @@ defmodule GameConstantsTest do
 
   test "count the number of elements in prospects with lower rep" do
     assert length(CleaningTycoon.GameConstants.get_standard_filtered_prospects(
-      %{random_value: 3, reputation: 1.5})) == 3
+      %{random_value: 3, reputation: 2})) == 3
   end
 
   test "call the get employees method and get potential employees as a reply" do
     result =  CleaningTycoon.GameConstants.get_available_employees_for_hire(
-      %{random_value: 1234, reputation: 1.5})
+      %{random_value: 1234, reputation: 2})
 
     assert elem(Enum.at(result, 0), 0).name == "Wilma Sweep"
     assert elem(Enum.at(result, 1), 0).name == "Tilda Wash"
