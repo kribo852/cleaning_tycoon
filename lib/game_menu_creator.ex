@@ -32,9 +32,9 @@ defmodule CleaningTycoon.GameMenuCreator do
   defp get_game_choices(game_state) do
     [ 
       %{ id: "1", text: "Start day" }, 
-      chain_choice_options( %{ id: "2", text: "Study a capability"}, [ get_study_skills_as_options() ] ),
-      chain_choice_options( %{ id: "3", text: "Select a prospect for self"}, [ get_cleaning_prospects_as_options(game_state)]),
-      %{ id: "4", text: "Hire more employees", subchoices: get_potential_employees(game_state)}
+      chain_choice_options( %{ id: "2", text: "Study a capability"}, [ get_employee_task_options(game_state), get_study_skills_as_options() ]),
+      chain_choice_options( %{ id: "3", text: "Select a prospect"}, [ get_employee_task_options(game_state), get_cleaning_prospects_as_options(game_state) ]),
+      %{ id: "4", text: "Hire more employees", subchoices: get_potential_hire_employees (game_state)}
     ]
   end
 
@@ -48,8 +48,14 @@ defmodule CleaningTycoon.GameMenuCreator do
     |> Enum.map(fn({skill, index}) -> %{ id: "#{index}", text: Atom.to_string(skill) } end)
   end
 
-  defp get_potential_employees(game_state) do
+  defp get_potential_hire_employees(game_state) do
     GameConstants.get_available_employees_for_hire(game_state)
+    |> Enum.map(fn({employee, index}) -> %{ id: "#{index}", text: employee.name } end)
+  end
+
+  defp get_employee_task_options(%{staff: employees}) do
+    employees
+    |> Enum.with_index(1)
     |> Enum.map(fn({employee, index}) -> %{ id: "#{index}", text: employee.name } end)
   end
 

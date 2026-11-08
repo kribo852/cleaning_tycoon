@@ -28,10 +28,11 @@ defmodule Storage do
   @impl true
   def handle_call(:get_data, _from, state) do
 
-    staff_string = state.staff |> Enum.map(&(to_string(&1))) |> Enum.join("\n")
+    staff_string = state.staff |> Enum.map(&(to_string(&1))) |> Enum.join("\n\n")
 
     {:reply, "CleanCoinz: #{state.money} 🪙, reputation: #{state.reputation} 
 Employee:\n #{staff_string} 
+
 This is day #{state.day_counter}", state}
   end
 
