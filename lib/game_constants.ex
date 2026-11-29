@@ -4,15 +4,19 @@ defmodule CleaningTycoon.GameConstants do
 #this is called at startup, that is why it is public
   defp get_all_cleaning_prospects() do
     [
-     %{name: "Stairwells in an appartment complex", needs: %{vacuuming: 2, mopping: 7}, payment: 5, min_rep_needed: 2},
+     %{name: "Stairwells in an appartment complex", needs: %{vacuuming: 2, mopping: 7}, payment: 12, min_rep_needed: 2},
 
-     %{name: "Street sweeping", needs: %{sweeping: 3}, payment: 3, min_rep_needed: 1},
+     %{name: "Street sweeping", needs: %{sweeping: 3}, payment: 8, min_rep_needed: 1},
 
-     %{name: "Hotel", needs: %{vacuuming: 3, window_cleaning: 2, bed_making: 5}, payment: 15, min_rep_needed: 6},
+     %{name: "Hotel", needs: %{vacuuming: 5, window_cleaning: 3, bed_making: 5}, payment: 35, min_rep_needed: 6},
 
-     %{name: "School classrooms and corridors", needs: %{vacuuming: 2, mopping: 4, porcelain_cleaning: 2}, payment: 7, min_rep_needed: 3},
+     %{name: "School classrooms and corridors", needs: %{vacuuming: 2, mopping: 4, porcelain_cleaning: 2}, payment: 16, min_rep_needed: 4},
 
-     %{name: "Bar toilets", needs: %{mopping: 3, porcelain_cleaning: 3},  payment: 5, min_rep_needed: 1}
+     %{name: "Bar toilets", needs: %{mopping: 3, porcelain_cleaning: 3},  payment: 10, min_rep_needed: 1},
+
+     %{name: "Move out cleaning", needs: %{vacuuming: 1, mopping: 3, porcelain_cleaning: 3, window_cleaning: 3},  payment: 15, min_rep_needed: 3},
+
+     %{name: "Passed away estate cleaning", needs: %{vacuuming: 1, mopping: 1, porcelain_cleaning: 1, window_cleaning: 1},  payment: 10, min_rep_needed: 2}
    ]
   end
 
@@ -43,6 +47,18 @@ defmodule CleaningTycoon.GameConstants do
     Enum.map(1..5, fn(index) -> Enum.at(first_names, rem((rv + index * 11), length(first_names))) <> " " <> Enum.at(surnames, rem((rv_surname + index * 11 + 11), length(surnames))) end)
     |> Enum.map(fn(name) -> %Employee{name: name , can_fire: true} end)
     |> Enum.with_index(1)
+  end
+
+  def get_money_goals() do
+    0..9
+    |> Enum.with_index(1)
+    |> Enum.map(fn {number, index} -> {round(:math.pow(2, number/3)*150), index} end)
+  end
+
+  def get_employee_goals() do
+    0..9
+    |> Enum.with_index(1)
+    |> Enum.map(fn {number, index} -> {round(:math.pow(2, number/3)*5), index} end)
   end
 
 end

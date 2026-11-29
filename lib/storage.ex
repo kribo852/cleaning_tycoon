@@ -31,7 +31,9 @@ defmodule Storage do
     staff_string = state.staff |> Enum.map(&(to_string(&1))) |> Enum.join("\n\n")
 
     {:reply, "CleanCoinz: #{state.money} 🪙, reputation: #{state.reputation} 
-Employee:\n #{staff_string} 
+Employee:\n #{staff_string}
+
+#{if state.goals.is_victorious, do: "You are victorious", else: ""}
 
 This is day #{state.day_counter}", state}
   end

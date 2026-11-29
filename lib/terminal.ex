@@ -12,7 +12,7 @@ defmodule CleaningTycoon.Terminal do
   		game_info = Storage.get_data()
   		Shell.info game_info
   		Shell.info	"What do you want to do?"
-  		Shell.info "Exit?"
+  		Shell.info "Type Exit to exit"
 
   		selected = get_selected_choice_from_input(choices)
 

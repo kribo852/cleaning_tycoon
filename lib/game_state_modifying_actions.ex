@@ -1,10 +1,19 @@
 
 defmodule CleaningTycoon.GameStateModifyingActions do
 	alias CleaningTycoon.GameConstants
+	alias CleaningTycoon.VictoryCondition
 
 	def run_action(["1"], game_state, []) do ## run day no tasks left in the task map
-		%{game_state: %{game_state | day_counter: game_state.day_counter + 1, 
-		random_value: CleaningTycoon.Random.get_random_value_per_day()}, tasks: []}
+		delta_money = game_state.staff
+		|> Enum.map(&(&1.salary))
+		|> Enum.sum()
+
+		victory_updated_game_state = VictoryCondition.update(game_state)
+
+		%{game_state: %{victory_updated_game_state | day_counter: game_state.day_counter + 1, 
+		random_value: CleaningTycoon.Random.get_random_value_per_day(),
+		money: game_state.money - delta_money
+		}, tasks: []}
 	end
 
 	def run_action(["1"], game_state, [first_task | rest_tasks]) do ## run day
@@ -24,25 +33,45 @@ defmodule CleaningTycoon.GameStateModifyingActions do
 		%{game_state: %{game_state | staff: game_state.staff ++ [new_employee]}, tasks: tasks}
 	end
 
+	def run_action(["5" | _], game_state, tasks) do ## this is the show manual task, nothing has to be done here
+		%{game_state: game_state, tasks: tasks}
+	end
+
+	def run_action(["6", "1", money_goal], game_state, tasks) do ## set money goal
+		%{game_state: put_in(game_state, [:goals, :at_least_money], 
+			GameConstants.get_money_goals()
+			|> Enum.find(fn({_amount, index}) -> String.to_integer(money_goal) == index end)
+			|> elem(0)
+			), tasks: tasks}
+	end
+
+	def run_action(["6",  "2", employee_goal], game_state, tasks) do ## set employee goal
+		%{game_state: put_in(game_state, [:goals, :at_least_employees], 
+			GameConstants.get_employee_goals()
+			|> Enum.find(fn({_amount, index}) -> String.to_integer(employee_goal) == index end)
+			|> elem(0)
+			), tasks: tasks}
+	end
+
 	def run_action([_ | _] = action, game_state, tasks) do ## add a task to task map
 		%{game_state: game_state, tasks: [action | tasks]}
 	end
 
-	defp run_day_action(["2", employee_number, skill_option_number], game_state) do ## learn a skill
+	defp run_day_action(["2", employee_number, skill_option_number], _game_state) do ## learn a skill
 		skill_atom = GameConstants.get_skills_with_index()
 		|> Enum.find(fn({_skill, index}) -> String.to_integer(skill_option_number) == index end)
 		|> elem(0)
 
-
 		fn game_state_to_modify -> 
-			learning_employee = Enum.at(game_state_to_modify.staff, String.to_integer(employee_number) - 1)
-			learning_employee_skills = learning_employee.skills
+			index = String.to_integer(employee_number) - 1
 
-			updated_skills = Map.put(learning_employee_skills, skill_atom, 1 + Map.get(learning_employee_skills, skill_atom, 0))
-
-			updated_staff_list = game_state_to_modify.staff
-			|> Enum.map(fn(e) -> if e.name == learning_employee.name, do: %{e | skills: updated_skills}, else: e end)
-			%{game_state_to_modify | staff: updated_staff_list} 
+  			updated_staff = List.update_at(game_state_to_modify.staff, index, 
+  				fn employee ->
+    				new_skills = Map.update(employee.skills, skill_atom, 1, &(&1 + 1))
+    				%{employee | skills: new_skills}
+  				end
+  			)
+  			%{game_state_to_modify | staff: updated_staff}
 		end
 	end
 

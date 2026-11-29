@@ -3,12 +3,12 @@ defmodule GameConstantsTest do
 
   test "count the number of elements in prospects" do
     assert length(CleaningTycoon.GameConstants.get_standard_filtered_prospects(
-      %{random_value: 3, reputation: 10})) == 5
+      %{random_value: 3, reputation: 10})) == 7
   end
 
   test "count the number of elements in prospects with lower rep" do
     assert length(CleaningTycoon.GameConstants.get_standard_filtered_prospects(
-      %{random_value: 3, reputation: 2})) == 3
+      %{random_value: 3, reputation: 2})) == 4
   end
 
   test "call the get employees method and get potential employees as a reply" do
