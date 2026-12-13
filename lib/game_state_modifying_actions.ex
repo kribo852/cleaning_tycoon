@@ -4,7 +4,7 @@ defmodule CleaningTycoon.GameStateModifyingActions do
 	alias CleaningTycoon.VictoryCondition
 
 	def run_action(["1"], game_state, []) do ## run day no tasks left in the task map
-		delta_money = game_state.emplyees
+		delta_money = game_state.employees
 		|> Enum.map(&(&1.salary))
 		|> Enum.sum()
 
@@ -30,7 +30,7 @@ defmodule CleaningTycoon.GameStateModifyingActions do
 		|> Enum.find(fn({_employee, index}) -> String.to_integer(employee_number) == index end)
 		|> elem(0)
 
-		%{game_state: %{game_state | emplyees: game_state.emplyees ++ [new_employee]}, tasks: tasks}
+		%{game_state: %{game_state | employees: game_state.employees ++ [new_employee]}, tasks: tasks}
 	end
 
 	def run_action(["5" | _], game_state, tasks) do ## this is the show manual task, nothing has to be done here
@@ -65,13 +65,13 @@ defmodule CleaningTycoon.GameStateModifyingActions do
 		fn game_state_to_modify -> 
 			index = String.to_integer(employee_number) - 1
 
-  			updated_emplyees = List.update_at(game_state_to_modify.emplyees, index, 
+  			updated_employees = List.update_at(game_state_to_modify.employees, index, 
   				fn employee ->
     				new_skills = Map.update(employee.skills, skill_atom, 1, &(&1 + 1))
     				%{employee | skills: new_skills}
   				end
   			)
-  			%{game_state_to_modify | emplyees: updated_emplyees}
+  			%{game_state_to_modify | employees: updated_employees}
 		end
 	end
 
@@ -80,7 +80,7 @@ defmodule CleaningTycoon.GameStateModifyingActions do
 		|> Enum.find(fn({_job, index}) -> String.to_integer(job_number) == index end)
 		|> elem(0)
 
-		employee = Enum.at(game_state.emplyees, String.to_integer(employee_number)-1)
+		employee = Enum.at(game_state.employees, String.to_integer(employee_number)-1)
  
 		{payment, customer_satisfaction} = get_cleaning_income(employee, job)
         

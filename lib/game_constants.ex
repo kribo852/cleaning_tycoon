@@ -33,7 +33,7 @@ defmodule CleaningTycoon.GameConstants do
   def get_standard_filtered_jobs(%{random_value: rv, reputation: rep}) do
     get_all_cleaning_jobs()
     |> Enum.with_index(1)
-    |> Enum.filter(fn({job, index}) -> job.min_rep_needed <= rep or (rem(rv + index, 15) == 0) end)
+    |> Enum.filter(fn({job, index}) -> job.min_rep_needed <= rep and (rem(rv + index, 3) > 0) end)
     |> Enum.map(fn({job, _index}) -> job end)
     |> Enum.with_index(1)
   end
@@ -41,11 +41,16 @@ defmodule CleaningTycoon.GameConstants do
   def get_available_employees_for_hire(%{random_value: rv, reputation: rep}) do
     rv_surname = rv * 11
 
-    first_names = ["Mia", "Victor", "Steven", "Tilda", "Clara", "René", "Wilma"]
-    surnames = ["Mop", "Vacuum" , "Sweep", "Tidy", "Clean", "Rinse", "Wash"]
+    first_names = ["Mia", "Victor", "Steven", "Tilda", "Clara", "René", "Wilma", "Duncan", "Gary"]
+    surnames = ["Mop", "Vacuum" , "Sweep", "Tidy", "Clean", "Rinse", "Wash", "Duster", "Gardener"]
+
+    no_of_skills = round(length(get_skills()) * Enum.random(25..100) / 100)
+    selected_skills = Enum.take_random(get_skills(), no_of_skills)
+
+    skill_map_with_value = Map.new(selected_skills, fn key -> {key, Enum.random(1..5)} end)
 
     Enum.map(1..5, fn(index) -> Enum.at(first_names, rem((rv + index * 11), length(first_names))) <> " " <> Enum.at(surnames, rem((rv_surname + index * 11 + 11), length(surnames))) end)
-    |> Enum.map(fn(name) -> %Employee{name: name , can_fire: true} end)
+    |> Enum.map(fn(name) -> %Employee{name: name , can_fire: true, skills: skill_map_with_value} end)
     |> Enum.with_index(1)
   end
 

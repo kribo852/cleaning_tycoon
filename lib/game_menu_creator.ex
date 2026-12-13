@@ -68,7 +68,7 @@ defmodule CleaningTycoon.GameMenuCreator do
     |> Enum.map(fn({employee, index}) -> %{ id: "#{index}", text: employee.name } end)
   end
 
-  defp get_employee_task_options(%{emplyees: employees}) do
+  defp get_employee_task_options(%{employees: employees}) do
     employees
     |> Enum.with_index(1)
     |> Enum.map(fn({employee, index}) -> %{ id: "#{index}", text: employee.name } end)
