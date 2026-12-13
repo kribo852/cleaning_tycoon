@@ -4,7 +4,7 @@ defmodule CleaningTycoon.GameStateModifyingActions do
 	alias CleaningTycoon.VictoryCondition
 
 	def run_action(["1"], game_state, []) do ## run day no tasks left in the task map
-		delta_money = game_state.staff
+		delta_money = game_state.emplyees
 		|> Enum.map(&(&1.salary))
 		|> Enum.sum()
 
@@ -30,7 +30,7 @@ defmodule CleaningTycoon.GameStateModifyingActions do
 		|> Enum.find(fn({_employee, index}) -> String.to_integer(employee_number) == index end)
 		|> elem(0)
 
-		%{game_state: %{game_state | staff: game_state.staff ++ [new_employee]}, tasks: tasks}
+		%{game_state: %{game_state | emplyees: game_state.emplyees ++ [new_employee]}, tasks: tasks}
 	end
 
 	def run_action(["5" | _], game_state, tasks) do ## this is the show manual task, nothing has to be done here
@@ -65,24 +65,24 @@ defmodule CleaningTycoon.GameStateModifyingActions do
 		fn game_state_to_modify -> 
 			index = String.to_integer(employee_number) - 1
 
-  			updated_staff = List.update_at(game_state_to_modify.staff, index, 
+  			updated_emplyees = List.update_at(game_state_to_modify.emplyees, index, 
   				fn employee ->
     				new_skills = Map.update(employee.skills, skill_atom, 1, &(&1 + 1))
     				%{employee | skills: new_skills}
   				end
   			)
-  			%{game_state_to_modify | staff: updated_staff}
+  			%{game_state_to_modify | emplyees: updated_emplyees}
 		end
 	end
 
-	defp run_day_action(["3", employee_number,  prospect_number], game_state) do #clean a prospect
-		prospect = GameConstants.get_standard_filtered_prospects(game_state) 
-		|> Enum.find(fn({_prospect, index}) -> String.to_integer(prospect_number) == index end)
+	defp run_day_action(["3", employee_number,  job_number], game_state) do #clean a job
+		job = GameConstants.get_standard_filtered_jobs(game_state) 
+		|> Enum.find(fn({_job, index}) -> String.to_integer(job_number) == index end)
 		|> elem(0)
 
-		employee = Enum.at(game_state.staff, String.to_integer(employee_number)-1)
+		employee = Enum.at(game_state.emplyees, String.to_integer(employee_number)-1)
  
-		{payment, customer_satisfaction} = get_cleaning_income(employee, prospect)
+		{payment, customer_satisfaction} = get_cleaning_income(employee, job)
         
         fn game_state_to_modify -> %{game_state_to_modify | 
         	money: game_state_to_modify.money + payment, 
@@ -90,19 +90,19 @@ defmodule CleaningTycoon.GameStateModifyingActions do
     	end
 	end
 
-	defp get_cleaning_income(employee, prospect) do
+	defp get_cleaning_income(employee, job) do
 
     	person_skills = GameConstants.get_skills() 
     	|> Enum.map(fn(skill_name) -> employee.skills[skill_name] end)
     	|> Enum.map(fn(skill_value) -> if !skill_value, do: 0, else: skill_value end)
 
     	wanted_skills = GameConstants.get_skills() 
-    	|> Enum.map(fn(skill_name) -> prospect.needs[skill_name] end)
+    	|> Enum.map(fn(skill_name) -> job.needs[skill_name] end)
     	|> Enum.map(fn(skill_value) -> if !skill_value, do: :irrelevant, else: skill_value end)
 
     	customer_satisfaction = get_roi_value_of_skills(person_skills, wanted_skills)
     	
-    	{ prospect.payment, customer_satisfaction }
+    	{ job.payment, customer_satisfaction }
   	end
 
 

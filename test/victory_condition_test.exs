@@ -3,7 +3,7 @@ defmodule VictoryConditionTest do
 
   test "get an updated gamestate when there is enough money and employees for victory" do
     new_game_state = CleaningTycoon.VictoryCondition.update(%{
-      staff: [],
+      emplyees: [],
       money: 150,
       goals: %{
           is_victorious: false, 
@@ -20,7 +20,7 @@ defmodule VictoryConditionTest do
 
   test "set victorious" do
     new_game_state = CleaningTycoon.VictoryCondition.update(%{
-      staff: [],
+      emplyees: [],
       money: 150,
       goals: %{
           is_victorious: false, 
@@ -37,7 +37,7 @@ defmodule VictoryConditionTest do
 
   test "shall not set victorious on too few employees" do
     new_game_state = CleaningTycoon.VictoryCondition.update(%{
-      staff: [],
+      emplyees: [],
       money: 150,
       goals: %{
           is_victorious: false, 
@@ -54,7 +54,7 @@ defmodule VictoryConditionTest do
 
   test "shall not update the date counter when there is too little money" do
     new_game_state = CleaningTycoon.VictoryCondition.update(%{
-      staff: [],
+      emplyees: [],
       money: 145,
       goals: %{
           is_victorious: false, 

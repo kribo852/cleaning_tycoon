@@ -1,13 +1,13 @@
 defmodule GameConstantsTest do
   use ExUnit.Case
 
-  test "count the number of elements in prospects" do
-    assert length(CleaningTycoon.GameConstants.get_standard_filtered_prospects(
+  test "count the number of elements in jobs" do
+    assert length(CleaningTycoon.GameConstants.get_standard_filtered_jobs(
       %{random_value: 3, reputation: 10})) == 7
   end
 
-  test "count the number of elements in prospects with lower rep" do
-    assert length(CleaningTycoon.GameConstants.get_standard_filtered_prospects(
+  test "count the number of elements in jobs with lower rep" do
+    assert length(CleaningTycoon.GameConstants.get_standard_filtered_jobs(
       %{random_value: 3, reputation: 2})) == 4
   end
 

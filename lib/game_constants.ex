@@ -2,7 +2,7 @@
 defmodule CleaningTycoon.GameConstants do
 
 #this is called at startup, that is why it is public
-  defp get_all_cleaning_prospects() do
+  defp get_all_cleaning_jobs() do
     [
      %{name: "Stairwells in an appartment complex", needs: %{vacuuming: 2, mopping: 7}, payment: 12, min_rep_needed: 2},
 
@@ -30,11 +30,11 @@ defmodule CleaningTycoon.GameConstants do
     |> Enum.with_index(1)
   end
 
-  def get_standard_filtered_prospects(%{random_value: rv, reputation: rep}) do
-    get_all_cleaning_prospects()
+  def get_standard_filtered_jobs(%{random_value: rv, reputation: rep}) do
+    get_all_cleaning_jobs()
     |> Enum.with_index(1)
-    |> Enum.filter(fn({prospect, index}) -> prospect.min_rep_needed <= rep or (rem(rv + index, 15) == 0) end)
-    |> Enum.map(fn({prospect, _index}) -> prospect end)
+    |> Enum.filter(fn({job, index}) -> job.min_rep_needed <= rep or (rem(rv + index, 15) == 0) end)
+    |> Enum.map(fn({job, _index}) -> job end)
     |> Enum.with_index(1)
   end
 

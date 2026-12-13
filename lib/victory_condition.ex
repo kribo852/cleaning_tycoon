@@ -2,7 +2,7 @@ defmodule CleaningTycoon.VictoryCondition do
 
 	def update(game_state) do
 		put_in(game_state, [:goals, :consecutive_days],
-			if (length(game_state.staff) >= game_state.goals.at_least_employees and game_state.money >= game_state.goals.at_least_money) do
+			if (length(game_state.emplyees) >= game_state.goals.at_least_employees and game_state.money >= game_state.goals.at_least_money) do
 				game_state.goals.consecutive_days + 1
 			else
 				0
