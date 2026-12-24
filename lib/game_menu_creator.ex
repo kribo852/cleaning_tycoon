@@ -57,7 +57,11 @@ defmodule CleaningTycoon.GameMenuCreator do
 
   defp get_cleaning_jobs_as_options(game_state) do
     GameConstants.get_standard_filtered_jobs(game_state)
-    |> Enum.map(fn({job, index}) -> %{ id: "#{index}", text: job.name } end)
+    |> Enum.map(fn({job, index}) -> %{ id: "#{index}", text: get_job_description(job)} end) 
+  end
+
+  defp get_job_description(job) do
+    job.name <> " [" <> (Map.to_list(job.needs) |> Enum.map(fn {key, value} -> "#{key}: #{value}" end) |> Enum.join(" ")) <> "]"
   end
 
   defp get_study_skills_as_options() do

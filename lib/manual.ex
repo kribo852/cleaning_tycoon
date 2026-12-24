@@ -34,11 +34,11 @@ In the menu, you can hire new employees, select cleaning jobs for your employees
   end
 
   defp show_job_manual() do
-    [%{id: "1", text: "Jobs. An employee that is assigned to a job brings in income to the firm. Be carful that the employee is skilled enough, or otherwise it will damage the reputation of the firm. Select 1 to continue"}]
+    [%{id: "1", text: "Jobs. An employee that is assigned to a job brings in income to the firm. Be careful that the employees are skilled enough, or otherwise they will damage the reputation of the firm. Select 1 to continue"}]
   end
 
   defp show_hiring_manual() do
-    [%{id: "1", text: "You can hire new employees. Select 1 to continue"}]
+    [%{id: "1", text: "You can hire new employees, they will start at your firm immedeately. Select 1 to continue"}]
   end
 
 end
