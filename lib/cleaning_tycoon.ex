@@ -7,7 +7,7 @@ defmodule CleaningTycoon.Application do
 
     initial_game_state = %{
         money: 100,
-        reputation: 2,
+        reputation: 5,
         employees: [%Employee{}],
         day_counter: 1,
         random_value: CleaningTycoon.Random.get_random_value_per_day(),

@@ -37,7 +37,11 @@ defmodule CleaningTycoon.GameStateModifyingActions do
 		%{game_state: game_state, tasks: tasks}
 	end
 
-	def run_action(["6", "1", money_goal], game_state, tasks) do ## set money goal
+	def run_action(["6"], game_state, _) do ## clear current tasks
+		%{game_state: game_state, tasks: []}
+	end
+
+	def run_action(["7", "1", money_goal], game_state, tasks) do ## set money goal
 		%{game_state: put_in(game_state, [:goals, :at_least_money], 
 			GameConstants.get_money_goals()
 			|> Enum.find(fn({_amount, index}) -> String.to_integer(money_goal) == index end)
@@ -45,7 +49,7 @@ defmodule CleaningTycoon.GameStateModifyingActions do
 			), tasks: tasks}
 	end
 
-	def run_action(["6",  "2", employee_goal], game_state, tasks) do ## set employee goal
+	def run_action(["7",  "2", employee_goal], game_state, tasks) do ## set employee goal
 		%{game_state: put_in(game_state, [:goals, :at_least_employees], 
 			GameConstants.get_employee_goals()
 			|> Enum.find(fn({_amount, index}) -> String.to_integer(employee_goal) == index end)

@@ -1,16 +1,16 @@
+
 defmodule CleaningTycoon.Terminal do
 	alias Mix.Shell.IO, as: Shell
 
 	def start do
-    	game_loop(nil)
+    	game_loop(Storage.get_initial_frontend_memory()) #get the initial setup from the server
   	end
 
   	def game_loop(tmp_frontend_memory) do
   		Shell.cmd("clear")
   		Shell.info Storage.welcome() <> "\n\n\n"
   		{choices, new_tmp_frontend_memory} = Storage.get_menu_choices(tmp_frontend_memory)
-  		game_info = Storage.get_data()
-  		Shell.info game_info
+  		Shell.info Storage.get_state_information(new_tmp_frontend_memory)
   		Shell.info	"What do you want to do?"
   		Shell.info "Type Exit to exit"
 

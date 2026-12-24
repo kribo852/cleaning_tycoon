@@ -1,3 +1,4 @@
+
 defmodule Storage do
   use GenServer
 
@@ -7,8 +8,8 @@ defmodule Storage do
     GenServer.start_link(__MODULE__, initial_state, name: __MODULE__)
   end
 
-  def get_data do
-    GenServer.call(__MODULE__, :get_data)
+  def get_state_information(tmp_frontend_memory) do
+    GenServer.call(__MODULE__, {:get_state_information, tmp_frontend_memory})
   end
 
   def welcome do
@@ -19,6 +20,10 @@ defmodule Storage do
     GenServer.call(__MODULE__, {:run_game_actions, tmp_frontend_memory})
   end
 
+  def get_initial_frontend_memory() do
+    GenServer.call(__MODULE__, :get_initial_frontend_memory)
+  end
+
   # --- Server Callbacks ---
   @impl true
   def init(initial_state) do
@@ -26,12 +31,14 @@ defmodule Storage do
   end
 
   @impl true
-  def handle_call(:get_data, _from, state) do
+  def handle_call({:get_state_information, tmp_frontend_memory}, _from, state) do
 
     employees_string = state.employees |> Enum.map(&(to_string(&1))) |> Enum.join("\n\n")
 
     {:reply, "CleanCoinz: #{state.money} 🪙, reputation: #{state.reputation} 
 Employee:\n #{employees_string}
+
+Tasks: #{tmp_frontend_memory.task_mapping |> Enum.map(fn action -> "[" <> Enum.join(action, ".") <> "]" end) |> Enum.join("") }
 
 #{if state.goals.is_victorious, do: "You are victorious", else: ""}
 
@@ -49,6 +56,11 @@ This is day #{state.day_counter}", state}
 
 
     {:reply, {choices, new_tmp_frontend_memory} , new_state}
+  end
+
+  @impl true
+  def handle_call(:get_initial_frontend_memory, _from, state) do
+    {:reply, %{task_mapping: []}, state}
   end
 
 end

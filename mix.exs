@@ -5,7 +5,7 @@ defmodule CleaningTycoon.MixProject do
     [
       app: :cleaning_tycoon,
       version: "0.1.0",
-      elixir: "~> 1.12",
+      elixir: "~> 1.14",
       start_permanent: Mix.env() == :prod,
       deps: deps()
     ]
