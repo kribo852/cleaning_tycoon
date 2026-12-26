@@ -57,8 +57,12 @@ defmodule CleaningTycoon.GameStateModifyingActions do
 			), tasks: tasks}
 	end
 
-	def run_action([_ | _] = action, game_state, tasks) do ## add a task to task map
-		%{game_state: game_state, tasks: [action | tasks]}
+	def run_action([task_number, employee_number | _] = action, game_state, tasks) when task_number in ["2", "3"] do ## add a task to task map, job or study
+		if Enum.find(tasks, fn task -> Enum.at(task, 1) == employee_number end) do
+			%{game_state: game_state, tasks: tasks}
+		else
+			%{game_state: game_state, tasks: [action | tasks]}
+		end
 	end
 
 	defp run_day_action(["2", employee_number, skill_option_number], _game_state) do ## learn a skill
