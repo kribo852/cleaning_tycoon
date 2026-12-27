@@ -65,22 +65,41 @@ defmodule CleaningTycoon.GameStateModifyingActions do
 		end
 	end
 
-	defp run_day_action(["2", employee_number, skill_option_number], _game_state) do ## learn a skill
-		skill_atom = GameConstants.get_skills_with_index()
-		|> Enum.find(fn({_skill, index}) -> String.to_integer(skill_option_number) == index end)
-		|> elem(0)
+	defp run_day_action(["2", employee_number, "1", skill_option_number], _game_state) do ## self taught
+	  skill_atom =
+	    GameConstants.get_skills_with_index()
+	    |> List.keyfind(String.to_integer(skill_option_number), 1)
+	    |> elem(0)
 
-		fn game_state_to_modify -> 
-			index = String.to_integer(employee_number) - 1
+	  learn_skills(employee_number, [skill_atom], 0)
+	end
 
-  			updated_employees = List.update_at(game_state_to_modify.employees, index, 
-  				fn employee ->
-    				new_skills = Map.update(employee.skills, skill_atom, 1, &(&1 + 1))
-    				%{employee | skills: new_skills}
-  				end
-  			)
-  			%{game_state_to_modify | employees: updated_employees}
-		end
+	defp run_day_action(["2", employee_number, "2"], _game_state) do ## internet course
+	  learn_skills(employee_number, Enum.take_random(all_skills(), 3), 5)
+	end
+
+	defp run_day_action(["2", employee_number, "3"], _game_state) do ## university course
+	  learn_skills(employee_number, all_skills(), 15)
+	end
+
+	## Helpers
+
+	defp learn_skills(employee_number, skill_atoms, cost) do
+	  fn game_state ->
+	    employees =
+	      List.update_at(game_state.employees, String.to_integer(employee_number) - 1, fn employee ->
+	        skills =
+	          Enum.reduce(skill_atoms, employee.skills, &Map.update(&2, &1, 1, fn v -> v + 1 end))
+
+	        %{employee | skills: skills}
+	      end)
+
+	    %{game_state | employees: employees, money: game_state.money - cost}
+	  end
+	end
+
+	defp all_skills do
+	  GameConstants.get_skills_with_index() |> Enum.map(&elem(&1, 0))
 	end
 
 	defp run_day_action(["3", employee_number,  job_number], game_state) do #clean a job

@@ -47,7 +47,7 @@ defmodule CleaningTycoon.GameMenuCreator do
   defp get_standard_game_choices(game_state) do
     [ 
       %{ id: "1", text: "Start day" }, 
-      chain_choice_options( %{ id: "2", text: "Study a capability"}, [ get_employee_task_options(game_state), get_study_skills_as_options() ]),
+      get_studying_options(game_state),
       chain_choice_options( %{ id: "3", text: "Select a job"}, [ get_employee_task_options(game_state), get_cleaning_jobs_as_options(game_state) ]),
       %{ id: "4", text: "Hire more employees", subchoices: get_potential_hire_employees(game_state)},
       %{ id: "5", text: "Show the manual", subchoices: Manual.show_manual() }, 
@@ -58,6 +58,21 @@ defmodule CleaningTycoon.GameMenuCreator do
   defp get_cleaning_jobs_as_options(game_state) do
     GameConstants.get_standard_filtered_jobs(game_state)
     |> Enum.map(fn({job, index}) -> %{ id: "#{index}", text: get_job_description(job)} end) 
+  end
+
+  defp get_studying_options(game_state) do
+    %{ id: "2", text: "Study a capability", subchoices: 
+      Enum.map(get_employee_task_options(game_state), fn employee -> 
+        Map.put(employee, :subchoices, [
+            %{ id: "1", text: "Self studies", subchoices: get_study_skills_as_options()},
+            %{ id: "2", text: "Pay for an internet course"},
+            %{ id: "3", text: "Pay for a university course"}
+          ]
+        )
+      end)
+    }
+
+    #[ get_employee_task_options(game_state), get_study_skills_as_options() ]
   end
 
   defp get_job_description(job) do
