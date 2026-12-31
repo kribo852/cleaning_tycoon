@@ -2,6 +2,7 @@
 defmodule CleaningTycoon.GameStateModifyingActions do
 	alias CleaningTycoon.GameConstants
 	alias CleaningTycoon.VictoryCondition
+	alias CleaningTycoon.GameSaver
 
 	def run_action(["1"], game_state, []) do ## run day no tasks left in the task map
 		delta_money = game_state.employees
@@ -9,6 +10,14 @@ defmodule CleaningTycoon.GameStateModifyingActions do
 		|> Enum.sum()
 
 		victory_updated_game_state = VictoryCondition.update(game_state)
+
+		if not game_state.goals.is_victorious and victory_updated_game_state.goals.is_victorious do
+			GameSaver.save(%{days: game_state.day_counter, victorycondition: %{
+				at_least_employees: game_state.goals.at_least_employees, 
+				at_least_money: game_state.goals.at_least_money
+				} 
+			})
+		end
 
 		%{game_state: %{victory_updated_game_state | day_counter: game_state.day_counter + 1, 
 		random_value: CleaningTycoon.Random.get_random_value_per_day(),

@@ -1,0 +1,18 @@
+[
+  {
+    "days": 18,
+    "saved_at": "2026-12-31T19:12:26.983204Z",
+    "victorycondition": {
+      "at_least_employees": 5,
+      "at_least_money": 150
+    }
+  },
+  {
+    "days": 20,
+    "saved_at": "2026-12-31T19:54:50.594454Z",
+    "victorycondition": {
+      "at_least_employees": 5,
+      "at_least_money": 150
+    }
+  }
+]
